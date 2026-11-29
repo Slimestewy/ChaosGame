@@ -26,7 +26,7 @@ int main()
 
 	//--------------------- i added this to display text on the screen
 	Font font;
-	font.loadFromFile("fonts/KOMIKAP_.ttf");
+	font.loadFromFile("fonts/Minecraft.ttf");  // ------------------- Load the minecraft font from the fonts folder
 
 	Text displayText;
 	displayText.setFont(font);
@@ -69,7 +69,7 @@ int main()
 					{
 						///fourth click
 						///push back to points vector
-						points.push_back(Vector2f(event.mouseButton.x, event.mouseButton.y));  // ------------------- Push back the newly generated point to the points vector
+						points.push_back(Vector2f(event.mouseButton.x, event.mouseButton.y));  // ------------------- 4th click becomes starting point for the algorithm
 					}
 				}
 			}
@@ -114,7 +114,7 @@ int main()
 		}
 
 		///Draw points ---- done
-		for (int i = 0; i < points.size(); i++)
+		for (int i = 10; i < points.size(); i++) // ------------------- Start from index 10 to skip the first 10 points are not drawn, because they may be inside a black triangle
 		{
 			Color pointColor = Color(rand() % 256, rand() % 256, rand() % 256); // ------------------- Random color for the points
 			RectangleShape rect(Vector2f(2, 2));   //  ------------------- Create a small rectangle shape to represent the point, 2x2 is optimal
