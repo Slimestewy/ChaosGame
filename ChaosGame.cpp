@@ -40,10 +40,22 @@ int main()
 
 
 
+      //----------------   i added this to display text on the screen
+
+ Font font;
+ font.loadFromFile("fonts/KOMIKAP_.ttf");
+
+ Text displayText;
+ displayText.setFont(font);
+ displayText.setCharacterSize(32);
+ displayText.setFillColor(Color::White);
+ displayText.setString("Click 3 times to create the vertices of a triangle, then click again to generate points inside the triangle.");
+ displayText.setPosition(25, 25);
 
  while (window.isOpen())
 
  {
+
 
  /*
 
@@ -168,6 +180,8 @@ int main()
  }
 
  ///TODO:  Draw points
+
+ window.draw(displayText);  // Draw the display text on the window
 
  window.display();
 
